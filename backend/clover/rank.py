@@ -3,6 +3,7 @@
 import math
 from typing import TYPE_CHECKING
 
+from .audit import audit
 from .models import Listing, Offer, Product, ProductResult, Quantity, RatingSummary, Scores, Weights
 
 if TYPE_CHECKING:
@@ -94,7 +95,7 @@ def rank(products: list[Product], catalog: "Catalog", weights: Weights) -> list[
 
     scored = []
     for (p, offers, rating), b in zip(rows, basis):
-        eco = catalog.eco[p.id]
+        eco = catalog.eco.get(p.id) or audit(p, catalog.rulebook)  # live products aren't pre-scored
         price_s = max(0.0, 100 - PRICE_POINTS_PER_DOUBLING * math.log2(b / cheapest))
         rating_s = rating_score(rating)
         overall = (weights.price * price_s + weights.rating * rating_s + weights.eco * eco.score) / total_weight
@@ -137,3 +138,13 @@ def rank(products: list[Product], catalog: "Catalog", weights: Weights) -> list[
         if r.eco.verdict in FLAGGED_VERDICTS:
             r.badges.append("flagged")
     return results
+
+
+def in_context(catalog: "Catalog", product: Product, weights: Weights) -> tuple[ProductResult, list[ProductResult]]:
+    """Score a product against others of the same type; return it plus the top 3 alternatives."""
+    peers = catalog.peers(product)
+    if product.id not in catalog.products:  # a live product, read from a store page just now
+        peers.append(product)
+    ranked = rank(peers, catalog, weights)
+    result = next(r for r in ranked if r.id == product.id)
+    return result, [r for r in ranked if r.id != product.id][:3]

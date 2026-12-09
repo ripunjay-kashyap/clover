@@ -190,6 +190,9 @@ class LinkCheckRequest(BaseModel):
 
 class LinkCheckResponse(BaseModel):
     found: bool
+    source: Literal["snapshot", "live"] | None = Field(
+        default=None, description="snapshot: curated and checked by us. live: read from the store page just now"
+    )
     message: str | None
     product: ProductResult | None
     alternatives: list[ProductResult]

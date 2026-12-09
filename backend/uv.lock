@@ -48,6 +48,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "fastapi" },
+    { name = "httpx2" },
     { name = "pyyaml" },
     { name = "rapidfuzz" },
     { name = "uvicorn", extra = ["standard"] },
@@ -55,23 +56,20 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "httpx2" },
     { name = "pytest" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.166.0" },
+    { name = "httpx2", specifier = ">=2.18.1" },
     { name = "pyyaml", specifier = ">=6.0.4" },
     { name = "rapidfuzz", specifier = ">=3.14.7" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.56.0" },
 ]
 
 [package.metadata.requires-dev]
-dev = [
-    { name = "httpx2", specifier = ">=2.18.1" },
-    { name = "pytest", specifier = ">=9.2.0" },
-]
+dev = [{ name = "pytest", specifier = ">=9.2.0" }]
 
 [[package]]
 name = "colorama"

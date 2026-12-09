@@ -55,9 +55,10 @@ Returns 404 if the id is unknown.
 // request
 {"url": "https://www.amazon.in/…/dp/B0XXXXXXXX/ref=…", "weights": {"price": 30, "rating": 30, "eco": 40}}  // weights optional
 // response
-{"found": true, "message": null, "product": ProductResult, "alternatives": [ProductResult], "weights": {...}, "dataset": {...}}
-// unknown link: found=false, product=null, alternatives=[], message explains
+{"found": true, "source": "snapshot", "message": null, "product": ProductResult, "alternatives": [ProductResult], "weights": {...}, "dataset": {...}}
+// link we can't check: found=false, source=null, product=null, alternatives=[], message explains
 ```
+When a link isn't in our snapshot, the backend reads the store page live: Flipkart and Nykaa for now, including Flipkart app share links (`dl.flipkart.com/s/…`). Then `source` is `"live"`, and `message` says the page was read just now and certifications weren't checked. Please show that message with the result. A live check takes a few seconds.
 
 ### `GET /api/categories`
 `[{"id": "makeup", "label": "Makeup", "product_types": ["eyeliner", "kajal", …]}, …]`
@@ -157,6 +158,14 @@ A misleading product looks like this:
 | `lowest_price` | Cheapest product (by unit price when sizes are comparable) |
 | `top_eco` | Highest Eco Score (only when Eco Scores differ) |
 | `flagged` | Verdict is `misleading` or `unverified_claims` |
+
+## Links from the WhatsApp bot
+
+Bot replies link to the web app (its address is set by `CLOVER_WEB_URL`). Please support these two on page load:
+
+- `<web app>/?q=organic+shampoo`: run this search and show the results.
+- `<web app>/?product=<id>`: show this product's detail, from `GET /api/products/{id}`.
+- `<web app>/?url=<product link>`: check this link, with `POST /api/check-link`.
 
 ## Errors
 

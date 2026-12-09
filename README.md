@@ -24,6 +24,19 @@ uv run pytest                              # tests
 
 Then open `frontend/index.html` in a browser to try it.
 
+## WhatsApp bot
+
+The bot answers on WhatsApp: send what you're shopping for (`organic shampoo`) for the top 3 picks, paste a product link to check its claims, or send `help`. It runs inside the backend and switches on when its settings are present.
+
+1. On [developers.facebook.com](https://developers.facebook.com/), create an app with the WhatsApp product. **WhatsApp > API Setup** shows a test number, its phone number ID and a temporary access token (valid 24 hours). Add the phones that may message the bot there (test mode allows up to 5).
+2. Copy `backend/.env.example` to `backend/.env` and fill it in. The app secret is under **App settings > Basic**. The verify token is any random string you choose.
+3. Start the backend with the settings: `uv run uvicorn clover.main:app --reload --env-file .env`
+4. Meta must reach the server over HTTPS. Locally, open a tunnel to port 8000 (for example `cloudflared tunnel --url http://localhost:8000`).
+5. In **WhatsApp > Configuration**, set the callback URL to `https://<tunnel address>/webhooks/whatsapp` and the verify token to your `WHATSAPP_VERIFY_TOKEN`, then subscribe to the `messages` field.
+6. Message the test number from a registered phone.
+
+The server rejects webhook calls not signed with the app secret. Replies that fail to send (expired token, unregistered number) are logged as warnings.
+
 ## Contributing
 
 `main` is protected: every change goes through a pull request with one approval, and force-pushes are blocked.

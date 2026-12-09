@@ -5,26 +5,29 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import ValidationError
 
 from .catalog import Catalog
+from .linkcheck import LinkChecker
 from .models import (
     CategoryOut,
     CertificationOut,
     LinkCheckRequest,
     LinkCheckResponse,
-    Product,
     ProductDetail,
-    ProductResult,
     SearchResponse,
     Weights,
 )
-from .rank import rank
+from .rank import in_context
 from .rulebook import load_rulebook
 from .search import run_search
+from .whatsapp import WhatsAppConfig, whatsapp_router
 
 _DEFAULT = Weights()
 
 
-def create_app(catalog: Catalog | None = None) -> FastAPI:
+def create_app(
+    catalog: Catalog | None = None, whatsapp: WhatsAppConfig | None = None, links: LinkChecker | None = None
+) -> FastAPI:
     catalog = catalog or Catalog.load(load_rulebook())
+    links = links or LinkChecker(catalog)
     rb = catalog.rulebook
 
     app = FastAPI(
@@ -47,12 +50,6 @@ def create_app(catalog: Catalog | None = None) -> FastAPI:
     def check_category(category: str | None) -> None:
         if category is not None and category not in rb.categories:
             raise HTTPException(422, f"Unknown category {category!r}. Use one of: {', '.join(rb.categories)}")
-
-    def in_context(product: Product, weights: Weights) -> tuple[ProductResult, list[ProductResult]]:
-        """Score a product against others of the same type; return it plus the top 3 alternatives."""
-        ranked = rank(catalog.peers(product), catalog, weights)
-        result = next(r for r in ranked if r.id == product.id)
-        return result, [r for r in ranked if r.id != product.id][:3]
 
     @app.get("/api/health")
     def health() -> dict:
@@ -95,25 +92,14 @@ def create_app(catalog: Catalog | None = None) -> FastAPI:
         found = catalog.products.get(product_id)
         if found is None:
             raise HTTPException(404, f"No product with id {product_id!r}")
-        result, alternatives = in_context(found, weights)
+        result, alternatives = in_context(catalog, found, weights)
         return ProductDetail(product=result, alternatives=alternatives, weights=weights, dataset=catalog.dataset)
 
     @app.post("/api/check-link", response_model=LinkCheckResponse)
     def check_link(body: LinkCheckRequest) -> LinkCheckResponse:
-        weights = body.weights or Weights()
-        found = catalog.find_by_url(body.url)
-        if found is None:
-            return LinkCheckResponse(
-                found=False,
-                message="We don't have this product in our snapshot yet. Live checks for any link are coming soon.",
-                product=None,
-                alternatives=[],
-                weights=weights,
-                dataset=catalog.dataset,
-            )
-        result, alternatives = in_context(found, weights)
-        return LinkCheckResponse(
-            found=True, message=None, product=result, alternatives=alternatives, weights=weights, dataset=catalog.dataset
-        )
+        return links.check(body.url, body.weights or Weights())
+
+    if whatsapp:
+        app.include_router(whatsapp_router(catalog, whatsapp, links=links))
 
     return app

@@ -1,13 +1,15 @@
 import pytest
-from factories import eyeliners
+from factories import eyeliners, offline
 from fastapi.testclient import TestClient
 
 from clover.api import create_app
+from clover.linkcheck import LinkChecker
 
 
 @pytest.fixture
 def client(catalog_of):
-    return TestClient(create_app(catalog_of(*eyeliners())))
+    catalog = catalog_of(*eyeliners())
+    return TestClient(create_app(catalog, links=LinkChecker(catalog, fetch=offline)))
 
 
 def test_search_returns_ranked_results(client):

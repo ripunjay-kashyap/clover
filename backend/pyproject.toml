@@ -5,6 +5,7 @@ description = "Clover backend: cross-store deals with verified eco claims"
 requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.166.0",
+    "httpx2>=2.18.1",
     "pyyaml>=6.0.4",
     "rapidfuzz>=3.14.7",
     "uvicorn[standard]>=0.56.0",
@@ -12,7 +13,6 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "httpx2>=2.18.1",
     "pytest>=9.2.0",
 ]
 

@@ -1,6 +1,12 @@
 """Small builders for test products. Brands here are made up."""
 
+from clover.live.storepage import FetchError
 from clover.models import Product
+
+
+def offline(url: str, **_) -> None:
+    """A page fetcher for tests: behaves like a network that is down, so tests never reach real stores."""
+    raise FetchError("offline in tests")
 
 
 def make_product(

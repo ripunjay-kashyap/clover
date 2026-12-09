@@ -106,29 +106,32 @@ Each phase ends with a check that must pass before moving on.
 ### Phase 3: Real product snapshot
 - [ ] Target 10–15 products per category (~60–90 products), each listed on 2–4 stores, chosen so every demo query has a certified option, a misleading one and an ordinary one
 - [ ] Per product: name, brand, size, price/MRP/rating/review count per store, marketing claims as written on the listing, certifications, plus **evidence** (registry link or licence number) for each certification we mark verified
-- [ ] `scripts/` helper that reads the product data embedded in a store's page code (the JSON-LD block) where the site provides it (Nykaa, Myntra, Shopify-based brand stores). We fill gaps by hand
+- [x] `scripts/` helper that reads the product data embedded in a store's page code (the JSON-LD block) where the site provides it (Nykaa, Myntra, Shopify-based brand stores). We fill gaps by hand. Done as `scripts/refresh_snapshot.py`, which re-reads price, MRP, stock and rating for every listing. Myntra refuses automated requests, so its listings stay manual
 - [x] Replace the sample data. Responses switch to `kind: snapshot` with the capture date
 
 **Check:** the data loader rejects bad data (unknown store, category or certification). Spot-check 10 random prices against the live pages.
 
 ### Phase 4: WhatsApp bot
-- [ ] Meta WhatsApp Cloud API webhook: the verification handshake, plus receiving messages
-- [ ] Text query → top 3 picks with price, store, Eco Score and a one-line reason. A link → the same link check as the web app. Plus `help`
-- [ ] Replies kept short, with a link to the web results page for details
+- [x] Meta WhatsApp Cloud API webhook: the verification handshake, plus receiving messages
+- [x] Text query → top 3 picks with price, store, Eco Score and a one-line reason. A link → the same link check as the web app. Plus `help`
+- [x] Replies kept short, with a link to the web results page for details
 
-**Check:** webhook tests using recorded sample payloads, then a real message from our phones.
+**Check:** webhook tests using recorded sample payloads (done). The real message from our phones moved to Phase 6: the webhook needs a public HTTPS address, which deployment gives us.
 
 ### Phase 5: AI + live fallback *(starts when the model API is decided)*
 - [ ] **Query understanding**: typos, Hinglish, "kajal for kids under 300" → product type, budget and preferences
 - [ ] **Live fallback**: when the snapshot has too few matches, or a link is unknown, find the product on stores, fetch the pages, extract price/rating (JSON-LD first, LLM for the rest) and **claims/certifications (LLM)**, then run the **same rulebook**
+  - [x] Unknown links, before the AI step (`linkcheck.py`, `live/storepage.py`): Flipkart and Nykaa pages, and Flipkart app share links, are read live (JSON-LD or Nykaa's page state), the product type comes from the title, claims are found by the rulebook's phrases in the title and description, and the result is ranked against snapshot products. Only those store hosts are ever fetched, checked again on every redirect
+  - [ ] Searches with too few snapshot matches
 - [ ] Live certifications are shown as "claimed" unless the brand is in our verified list. We never call something verified that we didn't check
-- [ ] Cache live results (in memory first)
+- [x] Cache live results (in memory first): link checks are kept for 30 minutes
 - [ ] Cross-store matching for live results (fuzzy match, LLM as tie-breaker)
 
 **Check:** tests on recorded pages. A live query answers in under ~10 s.
 
 ### Phase 6: Ready for judges
 - [ ] Deploy (Ripunjay), with a public URL for the web app and API
+- [ ] WhatsApp bot on real phones: Meta app, long-lived token, webhook pointed at the deployed API (moved here from Phase 4)
 - [ ] Rate limits on the endpoints that make live/LLM calls
 - [ ] Clear empty, error and "live lookup" states in API responses
 - [ ] README: run, test and architecture. Write a demo script for the video
