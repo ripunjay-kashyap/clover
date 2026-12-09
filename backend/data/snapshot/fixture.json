@@ -4,34 +4,6 @@
   "note": "Made-up sample products for frontend development. Brands, prices, ratings and links are NOT real. Replaced by the real snapshot in Phase 3.",
   "products": [
     {
-      "id": "brand-i-bamboo-board",
-      "name": "Brand I Bamboo Cutting Board",
-      "brand": "Brand I",
-      "category": "kitchen",
-      "product_type": "cutting_board",
-      "quantity": {"value": 1, "unit": "pcs"},
-      "claims": ["Sustainably sourced bamboo"],
-      "certifications": [{"id": "fsc", "verified": true, "evidence": "sample data"}],
-      "listings": [
-        {"store": "amazon_in", "url": "https://example.com/amazon/brand-i-board", "price": 699, "mrp": 999, "rating": 4.4, "review_count": 640},
-        {"store": "flipkart", "url": "https://example.com/flipkart/brand-i-board", "price": 649, "mrp": 999, "rating": 4.2, "review_count": 210}
-      ]
-    },
-    {
-      "id": "brand-j-garbage-bags",
-      "name": "Brand J Compostable Garbage Bags (30 pcs)",
-      "brand": "Brand J",
-      "category": "kitchen",
-      "product_type": "garbage_bags",
-      "quantity": {"value": 30, "unit": "pcs"},
-      "claims": ["100% compostable", "Plastic-free"],
-      "certifications": [{"id": "cipet_compostable", "verified": false}],
-      "listings": [
-        {"store": "amazon_in", "url": "https://example.com/amazon/brand-j-bags", "price": 249, "mrp": 299, "rating": 3.9, "review_count": 4100},
-        {"store": "flipkart", "url": "https://example.com/flipkart/brand-j-bags", "price": 229, "mrp": 299, "rating": 3.8, "review_count": 2600}
-      ]
-    },
-    {
       "id": "brand-k-organic-tshirt",
       "name": "Brand K Organic Cotton T-Shirt",
       "brand": "Brand K",
