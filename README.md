@@ -24,6 +24,20 @@ uv run pytest                              # tests
 
 Then open `frontend/index.html` in a browser to try it.
 
+## Contributing
+
+`main` is protected: every change goes through a pull request with one approval, and force-pushes are blocked.
+
+Frontend work happens in a fork:
+
+1. Fork this repo and clone your fork.
+2. Sync with `main` before you start (the **Sync fork** button on GitHub, or `git pull upstream main`), so you have the latest backend and `docs/API.md`.
+3. Create a branch, e.g. `git checkout -b frontend-search-page`.
+4. Change files inside `frontend/` only. If you need something from the backend or the API, raise it in the PR or an issue instead of editing `backend/`.
+5. Push to your fork and open a pull request into `main`. It merges once it's approved.
+
+To build against the API, run the backend locally (see above) and follow [`docs/API.md`](docs/API.md).
+
 ## How the Eco Score works
 
 The Eco Score starts at 40 ("no evidence either way"). Verified certifications that apply to the product's category add points, such as COSMOS, GOTS, EU Ecolabel or BEE star ratings. Claims that can't be true ("chemical-free"), or that have no proof ("eco-friendly" with no certification), lose points. Every change comes with a plain-English reason and its source: India's CCPA Greenwashing Guidelines (2024) or the certifying body.
