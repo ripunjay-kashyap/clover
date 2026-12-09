@@ -27,6 +27,17 @@ def test_no_best_pick_when_every_result_is_flagged(catalog_of):
     assert results[0].badges == ["flagged"]
 
 
+def test_best_pick_skips_out_of_stock(catalog_of):
+    certified, _, plain = eyeliners()
+    sold_out = certified.model_copy(update={"listings": [
+        listing.model_copy(update={"in_stock": False}) for listing in certified.listings
+    ]})
+    results = rank([sold_out, plain], catalog_of(sold_out, plain), Weights())
+    assert results[0].id == "certified"  # still ranked first...
+    assert "best_pick" not in results[0].badges  # ...but can't be bought now
+    assert "best_pick" in results[1].badges
+
+
 def test_eco_weight_reorders_results(catalog_of):
     products = eyeliners()
     results = rank(list(products), catalog_of(*products), Weights(price=0, rating=0, eco=100))

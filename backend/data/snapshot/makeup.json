@@ -75,8 +75,10 @@
       "product_type": "kajal",
       "quantity": {"value": 1.2, "unit": "g"},
       "claims": [
-        "Plum is PETA-certified and their vegan, cruelty-free products are free of toxic chemicals.",
-        "They use eco-friendly packaging and encourage recycling through Empties4Good."
+        "Plum is PETA-certified",
+        "vegan, cruelty-free products",
+        "free of toxic chemicals",
+        "eco-friendly packaging"
       ],
       "certifications": [
         {"id": "peta_bwb", "verified": true, "evidence": "https://crueltyfree.peta.org/company/plum-goodness/"}
@@ -94,8 +96,10 @@
       "product_type": "kajal",
       "quantity": {"value": 0.35, "unit": "g"},
       "claims": [
-        "Plum is PETA-certified and their vegan, cruelty-free products are free of toxic chemicals.",
-        "They use eco-friendly packaging and encourage recycling through Empties4Good."
+        "Plum is PETA-certified",
+        "vegan, cruelty-free products",
+        "free of toxic chemicals",
+        "eco-friendly packaging"
       ],
       "certifications": [
         {"id": "peta_bwb", "verified": true, "evidence": "https://crueltyfree.peta.org/company/plum-goodness/"}

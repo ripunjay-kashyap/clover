@@ -128,8 +128,8 @@ A misleading product looks like this:
     {"kind": "violation", "title": "\"100% chemical-free\" can't be true",
      "detail": "Everything, including water, plant oils and herbal extracts, is made of chemicals…", "points": -20.0,
      "source": "CCPA Guidelines for Prevention and Regulation of Greenwashing or Misleading Environmental Claims (India, Oct 2024)"},
-    {"kind": "warning", "title": "\"All natural ingredients\" has no proof",
-     "detail": "… Look for: COSMOS Organic, COSMOS Natural or USDA Organic.", "points": -6.0, "source": "…"}
+    {"kind": "warning", "title": "No certification backs the \"Natural\" claim",
+     "detail": "Listing says \"All natural ingredients\". … Look for: COSMOS Organic, COSMOS Natural or USDA Organic.", "points": -6.0, "source": "…"}
   ]
 }
 ```
@@ -153,7 +153,7 @@ A misleading product looks like this:
 
 | `badges[]` | Meaning |
 |---|---|
-| `best_pick` | Highest overall score among products that aren't flagged. At most one per response, and possibly none |
+| `best_pick` | Highest overall score among products that aren't flagged and are in stock. At most one per response, and possibly none |
 | `lowest_price` | Cheapest product (by unit price when sizes are comparable) |
 | `top_eco` | Highest Eco Score (only when Eco Scores differ) |
 | `flagged` | Verdict is `misleading` or `unverified_claims` |

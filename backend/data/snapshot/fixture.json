@@ -4,39 +4,6 @@
   "note": "Made-up sample products for frontend development. Brands, prices, ratings and links are NOT real. Replaced by the real snapshot in Phase 3.",
   "products": [
     {
-      "id": "brand-e-onion-shampoo",
-      "name": "Brand E Onion Shampoo",
-      "brand": "Brand E",
-      "category": "personal_care",
-      "product_type": "shampoo",
-      "quantity": {"value": 250, "unit": "ml"},
-      "claims": ["Eco-friendly", "Sulphate free"],
-      "certifications": [{"id": "cosmos_natural", "verified": false}],
-      "listings": [
-        {"store": "amazon_in", "url": "https://example.com/amazon/brand-e-shampoo", "price": 349, "mrp": 449, "rating": 4.1, "review_count": 15200},
-        {"store": "flipkart", "url": "https://example.com/flipkart/brand-e-shampoo", "price": 335, "mrp": 449, "rating": 4.0, "review_count": 9100},
-        {"store": "nykaa", "url": "https://example.com/nykaa/brand-e-shampoo", "price": 359, "mrp": 449, "rating": 4.2, "review_count": 6000}
-      ]
-    },
-    {
-      "id": "brand-f-natural-shampoo",
-      "name": "Brand F Natural Shampoo",
-      "brand": "Brand F",
-      "category": "personal_care",
-      "product_type": "shampoo",
-      "quantity": {"value": 200, "unit": "ml"},
-      "claims": ["Natural", "Cruelty-free"],
-      "certifications": [
-        {"id": "cosmos_natural", "verified": true, "evidence": "sample data"},
-        {"id": "leaping_bunny", "verified": true, "evidence": "sample data"}
-      ],
-      "listings": [
-        {"store": "amazon_in", "url": "https://example.com/amazon/brand-f-shampoo", "price": 495, "mrp": 550, "rating": 4.4, "review_count": 830},
-        {"store": "nykaa", "url": "https://example.com/nykaa/brand-f-shampoo", "price": 480, "mrp": 550, "rating": 4.5, "review_count": 640},
-        {"store": "brand_site", "url": "https://example.com/brand-f/natural-shampoo", "price": 450, "mrp": 550, "rating": 4.6, "review_count": 120}
-      ]
-    },
-    {
       "id": "brand-g-laundry-liquid",
       "name": "Brand G Laundry Liquid",
       "brand": "Brand G",

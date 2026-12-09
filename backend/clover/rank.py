@@ -118,8 +118,10 @@ def rank(products: list[Product], catalog: "Catalog", weights: Weights) -> list[
     scored.sort(key=lambda t: (-t[0], t[1]))
     results = [r for _, _, r in scored]
 
-    # Clover only recommends products whose claims hold up; if every result is flagged, there's no best pick.
-    best_pick = next((r for r in results if r.eco.verdict not in FLAGGED_VERDICTS), None)
+    # Clover only recommends products whose claims hold up and that can be bought now; there may be none.
+    best_pick = next(
+        (r for r in results if r.eco.verdict not in FLAGGED_VERDICTS and r.best_offer.in_stock), None
+    )
     lowest = min(scored, key=lambda t: t[1])[2]
     top_eco_score = max(r.eco.score for r in results)
     top_eco = next(r for r in results if r.eco.score == top_eco_score)

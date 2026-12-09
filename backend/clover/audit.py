@@ -84,17 +84,21 @@ def audit(product: Product, rb: Rulebook) -> EcoAssessment:
             ))
         elif backed_by.get(tag_id):
             findings.append(Finding(
-                kind="positive", title=f"{quoted} is backed by {_join(backed_by[tag_id])}",
-                detail="A verified certification supports this claim.", points=0, source=rb.claims_source,
+                kind="positive", title=f'"{tag.label}" claim is backed by {_join(backed_by[tag_id])}',
+                detail=f"Listing says {quoted}. A verified certification supports this claim.",
+                points=0, source=rb.claims_source,
             ))
         else:
             unbacked = True
             penalties += tag.penalty
             options = [c.name for c in rb.certs_backing(tag_id, category)][:3]
             look_for = f" Look for: {_join(options, 'or')}." if options else ""
-            title = f"Vague claim: {quoted}" if tag.kind == "vague" else f"{quoted} has no proof"
+            if tag.kind == "vague":
+                title, said = f"Vague claim: {quoted}", ""
+            else:  # name the claim type: one excerpt can hold several (e.g. "organic, all-natural")
+                title, said = f'No certification backs the "{tag.label}" claim', f"Listing says {quoted}. "
             findings.append(Finding(
-                kind="warning", title=title, detail=f"{tag.why}{look_for}",
+                kind="warning", title=title, detail=f"{said}{tag.why}{look_for}",
                 points=-tag.penalty, source=rb.claims_source,
             ))
 
