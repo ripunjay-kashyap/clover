@@ -6,7 +6,7 @@ The backend serves JSON over HTTP. The frontend (web app) and the WhatsApp bot b
 - **Interactive docs:** while the server runs, open `http://localhost:8000/docs` to try every endpoint in the browser.
 - **CORS** (the browser rule that controls which websites may call an API) is open, so a frontend on any port or domain can call the API.
 
-> **Sample data right now.** Until Phase 3, the products are made up ("Brand A", "Brand B"…) and every link points to `example.com`. Every response carries `dataset.kind`. It is `"fixture"` for sample data and `"snapshot"` for real data. Please show a small "sample data" banner when it is `"fixture"`.
+> **Real data.** Products come from a hand-curated snapshot of real Indian store listings; `dataset.captured_at` says when prices were captured. Every response carries `dataset.kind`. It is `"snapshot"` for real data and `"fixture"` for made-up sample data (now used only in tests). Keep the small "sample data" banner for `"fixture"`.
 
 ## Conventions
 
@@ -37,7 +37,7 @@ Response:
   "stores_scanned": ["Amazon.in", "Flipkart", "Nykaa", "Brand store"],   // for the "4 stores scanned" line
   "results": [ /* ProductResult, best first */ ],
   "message": null,                   // set when results is empty: show it to the shopper
-  "dataset": {"kind": "fixture", "captured_at": "2026-12-09", "product_count": 14}
+  "dataset": {"kind": "snapshot", "captured_at": "2026-12-09", "product_count": 46}
 }
 ```
 When `results` is empty, `message` says why, for example *"Tell us what you're shopping for…"* or *"No matches in our product snapshot yet…"*.

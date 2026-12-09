@@ -107,7 +107,7 @@ Each phase ends with a check that must pass before moving on.
 - [ ] Target 10–15 products per category (~60–90 products), each listed on 2–4 stores, chosen so every demo query has a certified option, a misleading one and an ordinary one
 - [ ] Per product: name, brand, size, price/MRP/rating/review count per store, marketing claims as written on the listing, certifications, plus **evidence** (registry link or licence number) for each certification we mark verified
 - [ ] `scripts/` helper that reads the product data embedded in a store's page code (the JSON-LD block) where the site provides it (Nykaa, Myntra, Shopify-based brand stores). We fill gaps by hand
-- [ ] Replace the sample data. Responses switch to `kind: snapshot` with the capture date
+- [x] Replace the sample data. Responses switch to `kind: snapshot` with the capture date
 
 **Check:** the data loader rejects bad data (unknown store, category or certification). Spot-check 10 random prices against the live pages.
 
