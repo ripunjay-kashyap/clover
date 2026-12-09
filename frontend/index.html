@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clover API test page</title>
+<style>
+  body { font: 15px/1.45 system-ui, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; color: #1b1f1d; }
+  h1 { font-size: 20px; margin-bottom: 4px; }
+  .note { color: #666; font-size: 13px; margin-top: 0; }
+  form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+  input[type=text], input[type=url] { flex: 1; min-width: 220px; padding: 8px; }
+  button { padding: 8px 14px; cursor: pointer; }
+  .sliders label { display: inline-flex; gap: 6px; align-items: center; margin-right: 14px; font-size: 13px; }
+  .banner { background: #fff4d6; border: 1px solid #f0c75e; padding: 6px 10px; border-radius: 6px; font-size: 13px; }
+  .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 10px 0; }
+  .top { display: flex; justify-content: space-between; gap: 12px; }
+  .eco { font-weight: 600; }
+  .verified { color: #1d7a45; } .partly_verified { color: #6b8f1d; } .unverified_claims { color: #b26b00; }
+  .misleading { color: #c0392b; } .no_claims { color: #777; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 6px; border-radius: 10px; background: #eee; margin-right: 4px; }
+  .badge.best_pick { background: #d8f0e1; } .badge.flagged { background: #f8d7d3; }
+  details { margin-top: 6px; font-size: 13px; }
+  .f-violation { color: #c0392b; } .f-warning { color: #b26b00; } .f-positive { color: #1d7a45; } .f-info { color: #777; }
+  .muted { color: #666; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Clover API test page</h1>
+<p class="note">A bare page for testing the backend. The real UI lives in Akhil's frontend.</p>
+
+<form id="config"><label>API <input type="text" id="api" value="http://localhost:8000"></label></form>
+
+<form id="search">
+  <input type="text" id="q" placeholder='Try "organic eyeliner", "shampoo", "5 star ac"' value="organic eyeliner">
+  <button>Search</button>
+</form>
+<div class="sliders">
+  <label>Price <input type="range" id="price" min="0" max="100" value="30"><span>30</span></label>
+  <label>Rating <input type="range" id="rating" min="0" max="100" value="30"><span>30</span></label>
+  <label>Eco <input type="range" id="eco" min="0" max="100" value="40"><span>40</span></label>
+</div>
+
+<form id="link">
+  <input type="url" id="url" placeholder="Paste a product link to check it">
+  <button>Check link</button>
+</form>
+
+<div id="out"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const rupees = (n) => "₹" + Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+const weights = () => ({ price: +$("price").value, rating: +$("rating").value, eco: +$("eco").value });
+const safeUrl = (u) => (/^https?:\/\//i.test(u) ? u : "#");
+
+function card(p) {
+  const o = p.best_offer;
+  const findings = p.eco.findings.map((f) =>
+    `<li class="f-${esc(f.kind)}">${esc(f.title)} <span class="muted">(${f.points > 0 ? "+" : ""}${esc(f.points)})</span><br><span class="muted">${esc(f.detail)}</span></li>`
+  ).join("");
+  const offers = p.offers.map((x) =>
+    `<li><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${esc(x.store_name)}</a>: ${rupees(x.price)}${x.in_stock ? "" : " (out of stock)"}</li>`
+  ).join("");
+  return `<div class="card">
+    <div class="top">
+      <div><strong>${esc(p.name)}</strong><br>
+        <span class="muted">${p.rating.value ?? "–"}★ (${p.rating.count} reviews) · overall ${p.scores.overall}</span><br>
+        ${p.badges.map((b) => `<span class="badge ${esc(b)}">${esc(b)}</span>`).join("")}
+      </div>
+      <div style="text-align:right"><strong>${rupees(o.price)}</strong> at ${esc(o.store_name)}<br>
+        <span class="eco ${esc(p.eco.verdict)}">Eco ${p.eco.score}/100 · ${esc(p.eco.verdict_label)}</span></div>
+    </div>
+    <details><summary>Why this score</summary><ul>${findings || "<li class='muted'>No eco claims or certifications.</li>"}</ul></details>
+    <details><summary>All stores</summary><ul>${offers}</ul></details>
+  </div>`;
+}
+
+function render(data, products) {
+  const banner = data.dataset.kind === "fixture" ? `<p class="banner">Sample data: made-up products, not real prices.</p>` : "";
+  const head = data.stores_scanned ? `<p class="muted">${data.stores_scanned.length} stores scanned: ${esc(data.stores_scanned.join(", "))}</p>` : "";
+  const msg = data.message ? `<p>${esc(data.message)}</p>` : "";
+  $("out").innerHTML = banner + head + msg + products.map(card).join("");
+}
+
+async function call(path, options) {
+  try {
+    const res = await fetch($("api").value.replace(/\/$/, "") + path, options);
+    const data = await res.json();
+    if (!res.ok) throw new Error(JSON.stringify(data.detail));
+    return data;
+  } catch (e) {
+    $("out").innerHTML = `<p class="misleading">Error: ${esc(e.message)}</p>`;
+  }
+}
+
+async function search() {
+  const params = new URLSearchParams({ q: $("q").value, ...weights() });
+  const data = await call(`/api/search?${params}`);
+  if (data) render(data, data.results);
+}
+
+async function checkLink() {
+  const data = await call("/api/check-link", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url: $("url").value, weights: weights() }),
+  });
+  if (!data) return;
+  if (!data.found) return render(data, []);
+  render(data, [data.product]);
+  if (data.alternatives.length) $("out").innerHTML += "<h3>Alternatives</h3>" + data.alternatives.map(card).join("");
+}
+
+$("search").addEventListener("submit", (e) => { e.preventDefault(); search(); });
+$("link").addEventListener("submit", (e) => { e.preventDefault(); checkLink(); });
+for (const id of ["price", "rating", "eco"]) {
+  $(id).addEventListener("input", (e) => { e.target.nextElementSibling.textContent = e.target.value; });
+  $(id).addEventListener("change", search);
+}
+search();
+</script>
+</body>
+</html>

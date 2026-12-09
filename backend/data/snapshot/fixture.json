@@ -1,0 +1,212 @@
+{
+  "kind": "fixture",
+  "captured_at": "2026-12-09",
+  "note": "Made-up sample products for frontend development. Brands, prices, ratings and links are NOT real. Replaced by the real snapshot in Phase 3.",
+  "products": [
+    {
+      "id": "brand-a-herbal-eyeliner",
+      "name": "Brand A Herbal Eyeliner",
+      "brand": "Brand A",
+      "category": "makeup",
+      "product_type": "eyeliner",
+      "quantity": {"value": 4, "unit": "ml"},
+      "claims": ["Certified organic", "Not tested on animals"],
+      "certifications": [
+        {"id": "cosmos_organic", "verified": true, "evidence": "sample data"},
+        {"id": "leaping_bunny", "verified": true, "evidence": "sample data"}
+      ],
+      "listings": [
+        {"store": "nykaa", "url": "https://example.com/nykaa/brand-a-herbal-eyeliner", "price": 549, "mrp": 699, "rating": 4.6, "review_count": 1240},
+        {"store": "amazon_in", "url": "https://example.com/amazon/brand-a-herbal-eyeliner", "price": 579, "mrp": 699, "rating": 4.5, "review_count": 610},
+        {"store": "brand_site", "url": "https://example.com/brand-a/herbal-eyeliner", "price": 629, "mrp": 699}
+      ]
+    },
+    {
+      "id": "brand-b-chemical-free-liner",
+      "name": "Brand B 100% Chemical-Free Liner",
+      "brand": "Brand B",
+      "category": "makeup",
+      "product_type": "eyeliner",
+      "quantity": {"value": 3.5, "unit": "ml"},
+      "claims": ["100% chemical-free", "All natural ingredients"],
+      "listings": [
+        {"store": "flipkart", "url": "https://example.com/flipkart/brand-b-liner", "price": 299, "mrp": 499, "rating": 3.4, "review_count": 210},
+        {"store": "amazon_in", "url": "https://example.com/amazon/brand-b-liner", "price": 319, "mrp": 499, "rating": 3.5, "review_count": 95}
+      ]
+    },
+    {
+      "id": "brand-c-matte-eyeliner",
+      "name": "Brand C Matte Liquid Eyeliner",
+      "brand": "Brand C",
+      "category": "makeup",
+      "product_type": "eyeliner",
+      "quantity": {"value": 4.5, "unit": "ml"},
+      "listings": [
+        {"store": "amazon_in", "url": "https://example.com/amazon/brand-c-eyeliner", "price": 399, "mrp": 450, "rating": 4.2, "review_count": 5200},
+        {"store": "flipkart", "url": "https://example.com/flipkart/brand-c-eyeliner", "price": 389, "mrp": 450, "rating": 4.1, "review_count": 2100},
+        {"store": "nykaa", "url": "https://example.com/nykaa/brand-c-eyeliner", "price": 425, "mrp": 450, "rating": 4.3, "review_count": 3100}
+      ]
+    },
+    {
+      "id": "brand-d-vegan-kajal",
+      "name": "Brand D Vegan Kajal",
+      "brand": "Brand D",
+      "category": "makeup",
+      "product_type": "kajal",
+      "quantity": {"value": 0.35, "unit": "g"},
+      "claims": ["Cruelty-free", "100% vegan"],
+      "certifications": [{"id": "peta_bwb", "verified": true, "evidence": "sample data"}],
+      "listings": [
+        {"store": "amazon_in", "url": "https://example.com/amazon/brand-d-kajal", "price": 199, "mrp": 250, "rating": 4.3, "review_count": 8800},
+        {"store": "nykaa", "url": "https://example.com/nykaa/brand-d-kajal", "price": 210, "mrp": 250, "rating": 4.4, "review_count": 4300}
+      ]
+    },
+    {
+      "id": "brand-e-onion-shampoo",
+      "name": "Brand E Onion Shampoo",
+      "brand": "Brand E",
+      "category": "personal_care",
+      "product_type": "shampoo",
+      "quantity": {"value": 250, "unit": "ml"},
+      "claims": ["Eco-friendly", "Sulphate free"],
+      "certifications": [{"id": "cosmos_natural", "verified": false}],
+      "listings": [
+        {"store": "amazon_in", "url": "https://example.com/amazon/brand-e-shampoo", "price": 349, "mrp": 449, "rating": 4.1, "review_count": 15200},
+        {"store": "flipkart", "url": "https://example.com/flipkart/brand-e-shampoo", "price": 335, "mrp": 449, "rating": 4.0, "review_count": 9100},
+        {"store": "nykaa", "url": "https://example.com/nykaa/brand-e-shampoo", "price": 359, "mrp": 449, "rating": 4.2, "review_count": 6000}
+      ]
+    },
+    {
+      "id": "brand-f-natural-shampoo",
+      "name": "Brand F Natural Shampoo",
+      "brand": "Brand F",
+      "category": "personal_care",
+      "product_type": "shampoo",
+      "quantity": {"value": 200, "unit": "ml"},
+      "claims": ["Natural", "Cruelty-free"],
+      "certifications": [
+        {"id": "cosmos_natural", "verified": true, "evidence": "sample data"},
+        {"id": "leaping_bunny", "verified": true, "evidence": "sample data"}
+      ],
+      "listings": [
+        {"store": "amazon_in", "url": "https://example.com/amazon/brand-f-shampoo", "price": 495, "mrp": 550, "rating": 4.4, "review_count": 830},
+        {"store": "nykaa", "url": "https://example.com/nykaa/brand-f-shampoo", "price": 480, "mrp": 550, "rating": 4.5, "review_count": 640},
+        {"store": "brand_site", "url": "https://example.com/brand-f/natural-shampoo", "price": 450, "mrp": 550, "rating": 4.6, "review_count": 120}
+      ]
+    },
+    {
+      "id": "brand-g-laundry-liquid",
+      "name": "Brand G Laundry Liquid",
+      "brand": "Brand G",
+      "category": "home_cleaning",
+      "product_type": "laundry_detergent",
+      "quantity": {"value": 1, "unit": "l"},
+      "claims": ["Biodegradable formula", "Eco-friendly"],
+      "certifications": [{"id": "eu_ecolabel", "verified": true, "evidence": "sample data"}],
+      "listings": [
+        {"store": "amazon_in", "url": "https://example.com/amazon/brand-g-laundry", "price": 399, "mrp": 499, "rating": 4.3, "review_count": 2300},
+        {"store": "flipkart", "url": "https://example.com/flipkart/brand-g-laundry", "price": 385, "mrp": 499, "rating": 4.2, "review_count": 1400}
+      ]
+    },
+    {
+      "id": "brand-h-dishwash",
+      "name": "Brand H Planet-Friendly Dishwash",
+      "brand": "Brand H",
+      "category": "home_cleaning",
+      "product_type": "dishwash",
+      "quantity": {"value": 500, "unit": "ml"},
+      "claims": ["Planet-friendly", "Non-toxic", "Biodegradable"],
+      "listings": [
+        {"store": "amazon_in", "url": "https://example.com/amazon/brand-h-dishwash", "price": 149, "mrp": 199, "rating": 4.0, "review_count": 3200},
+        {"store": "flipkart", "url": "https://example.com/flipkart/brand-h-dishwash", "price": 139, "mrp": 199, "rating": 3.9, "review_count": 1800}
+      ]
+    },
+    {
+      "id": "brand-i-bamboo-board",
+      "name": "Brand I Bamboo Cutting Board",
+      "brand": "Brand I",
+      "category": "kitchen",
+      "product_type": "cutting_board",
+      "quantity": {"value": 1, "unit": "pcs"},
+      "claims": ["Sustainably sourced bamboo"],
+      "certifications": [{"id": "fsc", "verified": true, "evidence": "sample data"}],
+      "listings": [
+        {"store": "amazon_in", "url": "https://example.com/amazon/brand-i-board", "price": 699, "mrp": 999, "rating": 4.4, "review_count": 640},
+        {"store": "flipkart", "url": "https://example.com/flipkart/brand-i-board", "price": 649, "mrp": 999, "rating": 4.2, "review_count": 210}
+      ]
+    },
+    {
+      "id": "brand-j-garbage-bags",
+      "name": "Brand J Compostable Garbage Bags (30 pcs)",
+      "brand": "Brand J",
+      "category": "kitchen",
+      "product_type": "garbage_bags",
+      "quantity": {"value": 30, "unit": "pcs"},
+      "claims": ["100% compostable", "Plastic-free"],
+      "certifications": [{"id": "cipet_compostable", "verified": false}],
+      "listings": [
+        {"store": "amazon_in", "url": "https://example.com/amazon/brand-j-bags", "price": 249, "mrp": 299, "rating": 3.9, "review_count": 4100},
+        {"store": "flipkart", "url": "https://example.com/flipkart/brand-j-bags", "price": 229, "mrp": 299, "rating": 3.8, "review_count": 2600}
+      ]
+    },
+    {
+      "id": "brand-k-organic-tshirt",
+      "name": "Brand K Organic Cotton T-Shirt",
+      "brand": "Brand K",
+      "category": "clothing",
+      "product_type": "t_shirt",
+      "quantity": {"value": 1, "unit": "pcs"},
+      "claims": ["100% organic cotton"],
+      "certifications": [
+        {"id": "gots", "verified": true, "evidence": "sample data"},
+        {"id": "oeko_tex_100", "verified": true, "evidence": "sample data"}
+      ],
+      "listings": [
+        {"store": "myntra", "url": "https://example.com/myntra/brand-k-tshirt", "price": 899, "mrp": 1299, "rating": 4.3, "review_count": 920},
+        {"store": "amazon_in", "url": "https://example.com/amazon/brand-k-tshirt", "price": 949, "mrp": 1299, "rating": 4.2, "review_count": 310},
+        {"store": "brand_site", "url": "https://example.com/brand-k/organic-tshirt", "price": 849, "mrp": 1299}
+      ]
+    },
+    {
+      "id": "brand-l-basic-tshirt",
+      "name": "Brand L Sustainable Basic T-Shirt",
+      "brand": "Brand L",
+      "category": "clothing",
+      "product_type": "t_shirt",
+      "quantity": {"value": 1, "unit": "pcs"},
+      "claims": ["Sustainable fashion", "Eco-conscious"],
+      "listings": [
+        {"store": "myntra", "url": "https://example.com/myntra/brand-l-tshirt", "price": 399, "mrp": 799, "rating": 4.0, "review_count": 5400},
+        {"store": "flipkart", "url": "https://example.com/flipkart/brand-l-tshirt", "price": 379, "mrp": 799, "rating": 3.9, "review_count": 7300}
+      ]
+    },
+    {
+      "id": "brand-m-5-star-ac",
+      "name": "Brand M 1.5 Ton 5 Star Inverter Split AC",
+      "brand": "Brand M",
+      "category": "appliances",
+      "product_type": "air_conditioner",
+      "quantity": {"value": 1, "unit": "pcs"},
+      "claims": ["Energy efficient"],
+      "certifications": [{"id": "bee_5_star", "verified": true, "evidence": "sample data"}],
+      "listings": [
+        {"store": "amazon_in", "url": "https://example.com/amazon/brand-m-ac", "price": 41990, "mrp": 62990, "rating": 4.3, "review_count": 2100},
+        {"store": "flipkart", "url": "https://example.com/flipkart/brand-m-ac", "price": 40990, "mrp": 62990, "rating": 4.2, "review_count": 1800}
+      ]
+    },
+    {
+      "id": "brand-n-3-star-ac",
+      "name": "Brand N 1.5 Ton 3 Star Split AC",
+      "brand": "Brand N",
+      "category": "appliances",
+      "product_type": "air_conditioner",
+      "quantity": {"value": 1, "unit": "pcs"},
+      "claims": ["Eco-friendly", "Carbon neutral"],
+      "certifications": [{"id": "bee_3_star", "verified": true, "evidence": "sample data"}],
+      "listings": [
+        {"store": "amazon_in", "url": "https://example.com/amazon/brand-n-ac", "price": 32990, "mrp": 48990, "rating": 4.0, "review_count": 3300},
+        {"store": "flipkart", "url": "https://example.com/flipkart/brand-n-ac", "price": 31990, "mrp": 48990, "rating": 4.1, "review_count": 2500}
+      ]
+    }
+  ]
+}
