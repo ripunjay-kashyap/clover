@@ -39,6 +39,7 @@ tags:
     label: Generic green claim
     phrases:
       - eco friendly
+      - ecofriendly
       - eco conscious
       - environment friendly
       - environmentally friendly
@@ -59,9 +60,9 @@ tags:
   natural:
     kind: needs_proof
     label: Natural
-    phrases: [natural, all natural, "100% natural", "99% natural", nature based]
+    phrases: [natural, all natural, "100% natural", "99% natural", nature based, herbal, "100% herbal", plant based, plant powered, plant derived]
     penalty: 6
-    why: '"Natural" must be qualified and backed by a recognised standard or evidence.'
+    why: '"Natural", "herbal" or "plant-based" must be qualified and backed by a recognised standard or evidence.'
 
   organic:
     kind: needs_proof

@@ -64,7 +64,7 @@
       ],
       "listings": [
         {"store": "nykaa", "url": "https://www.nykaa.com/mamaearth-charcoal-black-long-stay-kajal-black-waterproof-for-11-hour-smudge-free-stay/p/3434651", "price": 284, "mrp": 299, "rating": 4.3, "review_count": 9543},
-        {"store": "flipkart", "url": "https://www.flipkart.com/mamaearth-long-stay-kajal/p/itmfcc934474b63a", "price": 289, "mrp": 299, "rating": 4.3, "review_count": 42884}
+        {"store": "flipkart", "url": "https://www.flipkart.com/mamaearth-long-stay-kajal/p/itmfcc934474b63a", "price": 299, "mrp": 299, "rating": 4.3, "review_count": 42884}
       ]
     },
     {
@@ -151,7 +151,7 @@
         {"id": "peta_bwb", "verified": true, "evidence": "https://crueltyfree.peta.org/company/mylo/"}
       ],
       "listings": [
-        {"store": "flipkart", "url": "https://www.flipkart.com/mylo-baby-pure-kajal-100-natural-desi-ghee-smudge-proof/p/itm54b4a2e919b06", "price": 199, "mrp": 249, "rating": 4.2, "review_count": 1722}
+        {"store": "flipkart", "url": "https://www.flipkart.com/mylo-baby-pure-kajal-100-natural-desi-ghee-smudge-proof/p/itm54b4a2e919b06?pid=KJLH3SD8GCCSZ3FK", "price": 199, "mrp": 249, "rating": 4.2, "review_count": 1722}
       ]
     },
     {
@@ -199,7 +199,7 @@
       ],
       "certifications": [],
       "listings": [
-        {"store": "flipkart", "url": "https://www.flipkart.com/babyhug-100-natural-kajal-tear-free-formula-baby-safe-cow-ghee-camphor-tulsi/p/itmeefc0a31f88ed", "price": 223, "mrp": 245, "rating": 4.4, "review_count": 122}
+        {"store": "flipkart", "url": "https://www.flipkart.com/babyhug-100-natural-kajal-tear-free-formula-baby-safe-cow-ghee-camphor-tulsi/p/itmeefc0a31f88ed?pid=KJLHQHUB3CKHDGQR", "price": 223, "mrp": 245, "rating": 4.4, "review_count": 122}
       ]
     }
   ]

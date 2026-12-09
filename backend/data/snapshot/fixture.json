@@ -4,33 +4,6 @@
   "note": "Made-up sample products for frontend development. Brands, prices, ratings and links are NOT real. Replaced by the real snapshot in Phase 3.",
   "products": [
     {
-      "id": "brand-g-laundry-liquid",
-      "name": "Brand G Laundry Liquid",
-      "brand": "Brand G",
-      "category": "home_cleaning",
-      "product_type": "laundry_detergent",
-      "quantity": {"value": 1, "unit": "l"},
-      "claims": ["Biodegradable formula", "Eco-friendly"],
-      "certifications": [{"id": "eu_ecolabel", "verified": true, "evidence": "sample data"}],
-      "listings": [
-        {"store": "amazon_in", "url": "https://example.com/amazon/brand-g-laundry", "price": 399, "mrp": 499, "rating": 4.3, "review_count": 2300},
-        {"store": "flipkart", "url": "https://example.com/flipkart/brand-g-laundry", "price": 385, "mrp": 499, "rating": 4.2, "review_count": 1400}
-      ]
-    },
-    {
-      "id": "brand-h-dishwash",
-      "name": "Brand H Planet-Friendly Dishwash",
-      "brand": "Brand H",
-      "category": "home_cleaning",
-      "product_type": "dishwash",
-      "quantity": {"value": 500, "unit": "ml"},
-      "claims": ["Planet-friendly", "Non-toxic", "Biodegradable"],
-      "listings": [
-        {"store": "amazon_in", "url": "https://example.com/amazon/brand-h-dishwash", "price": 149, "mrp": 199, "rating": 4.0, "review_count": 3200},
-        {"store": "flipkart", "url": "https://example.com/flipkart/brand-h-dishwash", "price": 139, "mrp": 199, "rating": 3.9, "review_count": 1800}
-      ]
-    },
-    {
       "id": "brand-i-bamboo-board",
       "name": "Brand I Bamboo Cutting Board",
       "brand": "Brand I",

@@ -36,7 +36,7 @@
         {"id": "peta_bwb", "verified": true, "evidence": "https://crueltyfree.peta.org/company/rustic-art/"}
       ],
       "listings": [
-        {"store": "flipkart", "url": "https://www.flipkart.com/rustic-art-aloe-clary-sage-shampoo-210gm-new/p/itm0667c6b943f5e", "price": 390, "mrp": 400, "rating": 4.1, "review_count": 4946},
+        {"store": "flipkart", "url": "https://www.flipkart.com/rustic-art-aloe-clary-sage-shampoo-210gm-new/p/itm0667c6b943f5e?pid=SMPGH83DHWHWSBAB", "price": 390, "mrp": 400, "rating": 4.1, "review_count": 4946},
         {"store": "nykaa", "url": "https://www.nykaa.com/rustic-art-aloe-clary-sage-shampoo-175gm/p/476620", "price": 400, "mrp": 400, "rating": 4.2, "review_count": 377}
       ]
     },
@@ -71,7 +71,7 @@
       ],
       "listings": [
         {"store": "nykaa", "url": "https://www.nykaa.com/mamaearth-onion-shampoo-for-hair-growth-hair-fall-control-with-onion-plant-keratin/p/3985404?skuId=7731287", "price": 450, "mrp": 899, "rating": 4.2, "review_count": 68747},
-        {"store": "flipkart", "url": "https://www.flipkart.com/mamaearth-onion-shampoo-growth-hair-fall-control-plant-keratin/p/itmd65ab71faa0eb", "price": 627, "mrp": 899, "rating": 4.2, "review_count": 424683}
+        {"store": "flipkart", "url": "https://www.flipkart.com/mamaearth-onion-shampoo-growth-hair-fall-control-plant-keratin/p/itmd65ab71faa0eb?pid=SMPGGSJHRHHHYWRG", "price": 627, "mrp": 899, "rating": 4.2, "review_count": 424683}
       ]
     },
     {
@@ -127,7 +127,7 @@
       "claims": [],
       "certifications": [],
       "listings": [
-        {"store": "flipkart", "url": "https://www.flipkart.com/head-shoulders-smooth-silky-anti-dandruff-shampoo-all-hair-types/p/itmf4w5schj8hvte", "price": 248, "mrp": 250, "rating": 4.4, "review_count": 140981}
+        {"store": "flipkart", "url": "https://www.flipkart.com/head-shoulders-smooth-silky-anti-dandruff-shampoo-all-hair-types/p/itmf4w5schj8hvte?pid=SMPETEEWDNQYFPHZ", "price": 248, "mrp": 250, "rating": 4.4, "review_count": 140981}
       ]
     }
   ]
