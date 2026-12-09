@@ -1,5 +1,6 @@
 """Ranks products by a weighted blend of price, rating and Eco Score, and assigns badges."""
 
+import math
 from typing import TYPE_CHECKING
 
 from .models import Listing, Offer, Product, ProductResult, Quantity, RatingSummary, Scores, Weights
@@ -12,6 +13,10 @@ PRIOR_RATING = 3.5
 PRIOR_REVIEWS = 25
 
 FLAGGED_VERDICTS = ("misleading", "unverified_claims")
+
+# Price score drops this many points each time the price doubles over the cheapest (32x pricier scores 0).
+# A log scale keeps one very cheap outlier from flattening every other score to near zero.
+PRICE_POINTS_PER_DOUBLING = 20
 
 _UNITS = {"ml": (1, "ml"), "l": (1000, "ml"), "g": (1, "g"), "kg": (1000, "g"), "pcs": (1, "piece")}
 
@@ -90,7 +95,7 @@ def rank(products: list[Product], catalog: "Catalog", weights: Weights) -> list[
     scored = []
     for (p, offers, rating), b in zip(rows, basis):
         eco = catalog.eco[p.id]
-        price_s = 100 * cheapest / b
+        price_s = max(0.0, 100 - PRICE_POINTS_PER_DOUBLING * math.log2(b / cheapest))
         rating_s = rating_score(rating)
         overall = (weights.price * price_s + weights.rating * rating_s + weights.eco * eco.score) / total_weight
         result = ProductResult(

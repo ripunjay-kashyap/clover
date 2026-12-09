@@ -39,7 +39,7 @@ def test_price_per_unit_when_sizes_are_comparable(catalog_of):
     results = rank([small, big], catalog_of(small, big), PRICE_ONLY)
     assert results[0].id == "big"
     assert results[0].best_offer.unit_label == "per 100 ml"
-    assert results[1].scores.price == 60  # ₹6,000 vs ₹10,000 per 100 ml
+    assert results[1].scores.price == 85  # ₹10,000 vs ₹6,000 per 100 ml is 1.67x: 100 - 20 * log2(1.67)
 
 
 def test_sticker_price_when_units_differ(catalog_of):
@@ -47,7 +47,13 @@ def test_sticker_price_when_units_differ(catalog_of):
     pencil = make_product("pencil", price=300, quantity={"value": 0.35, "unit": "g"})
     results = rank([liquid, pencil], catalog_of(liquid, pencil), PRICE_ONLY)
     assert [r.id for r in results] == ["pencil", "liquid"]
-    assert results[1].scores.price == 75
+    assert results[1].scores.price == 92  # ₹400 vs ₹300
+
+
+def test_price_score_loses_20_points_per_doubling(catalog_of):
+    products = [make_product(str(price), price=price) for price in (100, 200, 400, 6400)]
+    results = rank(products, catalog_of(*products), PRICE_ONLY)
+    assert [r.scores.price for r in results] == [100, 80, 60, 0]  # 64x pricier floors at 0
 
 
 def test_best_offer_is_cheapest_in_stock(catalog_of):

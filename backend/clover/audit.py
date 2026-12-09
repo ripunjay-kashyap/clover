@@ -10,7 +10,7 @@ VERDICT_LABELS: dict[Verdict, str] = {
     "verified": "Verified eco claims",
     "partly_verified": "Partly verified",
     "unverified_claims": "Unverified claims",
-    "misleading": "Misleading claim",
+    "misleading": "Claim can't be true",
     "no_claims": "No eco claims",
 }
 

@@ -8,6 +8,7 @@ makeup:
   product_types:
     eyeliner: [eyeliner, eye liner]
     kajal: [kajal, kohl]
+    baby_kajal: [baby kajal]
     mascara: [mascara]
     lipstick: [lipstick, lip colour, lip color, lip crayon, lip tint]
     lip_balm: [lip balm, lip butter]

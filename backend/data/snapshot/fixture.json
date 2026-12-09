@@ -4,64 +4,6 @@
   "note": "Made-up sample products for frontend development. Brands, prices, ratings and links are NOT real. Replaced by the real snapshot in Phase 3.",
   "products": [
     {
-      "id": "brand-a-herbal-eyeliner",
-      "name": "Brand A Herbal Eyeliner",
-      "brand": "Brand A",
-      "category": "makeup",
-      "product_type": "eyeliner",
-      "quantity": {"value": 4, "unit": "ml"},
-      "claims": ["Certified organic", "Not tested on animals"],
-      "certifications": [
-        {"id": "cosmos_organic", "verified": true, "evidence": "sample data"},
-        {"id": "leaping_bunny", "verified": true, "evidence": "sample data"}
-      ],
-      "listings": [
-        {"store": "nykaa", "url": "https://example.com/nykaa/brand-a-herbal-eyeliner", "price": 549, "mrp": 699, "rating": 4.6, "review_count": 1240},
-        {"store": "amazon_in", "url": "https://example.com/amazon/brand-a-herbal-eyeliner", "price": 579, "mrp": 699, "rating": 4.5, "review_count": 610},
-        {"store": "brand_site", "url": "https://example.com/brand-a/herbal-eyeliner", "price": 629, "mrp": 699}
-      ]
-    },
-    {
-      "id": "brand-b-chemical-free-liner",
-      "name": "Brand B 100% Chemical-Free Liner",
-      "brand": "Brand B",
-      "category": "makeup",
-      "product_type": "eyeliner",
-      "quantity": {"value": 3.5, "unit": "ml"},
-      "claims": ["100% chemical-free", "All natural ingredients"],
-      "listings": [
-        {"store": "flipkart", "url": "https://example.com/flipkart/brand-b-liner", "price": 299, "mrp": 499, "rating": 3.4, "review_count": 210},
-        {"store": "amazon_in", "url": "https://example.com/amazon/brand-b-liner", "price": 319, "mrp": 499, "rating": 3.5, "review_count": 95}
-      ]
-    },
-    {
-      "id": "brand-c-matte-eyeliner",
-      "name": "Brand C Matte Liquid Eyeliner",
-      "brand": "Brand C",
-      "category": "makeup",
-      "product_type": "eyeliner",
-      "quantity": {"value": 4.5, "unit": "ml"},
-      "listings": [
-        {"store": "amazon_in", "url": "https://example.com/amazon/brand-c-eyeliner", "price": 399, "mrp": 450, "rating": 4.2, "review_count": 5200},
-        {"store": "flipkart", "url": "https://example.com/flipkart/brand-c-eyeliner", "price": 389, "mrp": 450, "rating": 4.1, "review_count": 2100},
-        {"store": "nykaa", "url": "https://example.com/nykaa/brand-c-eyeliner", "price": 425, "mrp": 450, "rating": 4.3, "review_count": 3100}
-      ]
-    },
-    {
-      "id": "brand-d-vegan-kajal",
-      "name": "Brand D Vegan Kajal",
-      "brand": "Brand D",
-      "category": "makeup",
-      "product_type": "kajal",
-      "quantity": {"value": 0.35, "unit": "g"},
-      "claims": ["Cruelty-free", "100% vegan"],
-      "certifications": [{"id": "peta_bwb", "verified": true, "evidence": "sample data"}],
-      "listings": [
-        {"store": "amazon_in", "url": "https://example.com/amazon/brand-d-kajal", "price": 199, "mrp": 250, "rating": 4.3, "review_count": 8800},
-        {"store": "nykaa", "url": "https://example.com/nykaa/brand-d-kajal", "price": 210, "mrp": 250, "rating": 4.4, "review_count": 4300}
-      ]
-    },
-    {
       "id": "brand-e-onion-shampoo",
       "name": "Brand E Onion Shampoo",
       "brand": "Brand E",

@@ -66,7 +66,7 @@ score = 40 (baseline: no evidence either way)
 - **Verdict** per product: `verified`, `partly_verified`, `unverified_claims`, `misleading` or `no_claims`.
 
 **Ranking**
-- Price score = 100 × cheapest ÷ this product's price. It uses price per 100 ml / 100 g / piece when sizes are comparable.
+- Price score = 100 for the cheapest, minus 20 points each time the price doubles (2× pricier = 80, 4× = 60, 32× or more = 0). It uses price per 100 ml / 100 g / piece when sizes are comparable.
 - Rating score uses an adjusted average, so 5.0★ from 2 reviews doesn't beat 4.5★ from 5,000.
 - Overall = weighted blend (default price 30 / rating 30 / eco 40, adjustable by the user).
 - Badges: `best_pick` (never a flagged product: misleading or unverified claims; if every result is flagged, there is no best pick), `lowest_price`, `top_eco`, `flagged`.

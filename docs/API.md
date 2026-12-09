@@ -121,7 +121,7 @@ The score is `baseline + certifications + penalties`, limited to the range 0–1
 A misleading product looks like this:
 ```jsonc
 {
-  "score": 14, "verdict": "misleading", "verdict_label": "Misleading claim",
+  "score": 14, "verdict": "misleading", "verdict_label": "Claim can't be true",
   "breakdown": {"baseline": 40.0, "certifications": 0.0, "penalties": -26.0},
   "certifications": [],
   "findings": [
