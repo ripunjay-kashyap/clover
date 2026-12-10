@@ -22,6 +22,7 @@ node_modules/
 # Agents
 .agents/
 .claude/
+/CLAUDE.md
 
 # Pitch deck (kept local)
 Terminal-R_Round1.pdf

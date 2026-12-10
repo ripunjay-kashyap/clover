@@ -122,7 +122,7 @@ Each phase ends with a check that must pass before moving on.
 - [ ] **Query understanding**: typos, Hinglish, "kajal for kids under 300" → product type, budget and preferences
 - [ ] **Live fallback**: when the snapshot has too few matches, or a link is unknown, find the product on stores, fetch the pages, extract price/rating (JSON-LD first, LLM for the rest) and **claims/certifications (LLM)**, then run the **same rulebook**
   - [x] Unknown links, before the AI step (`linkcheck.py`, `live/storepage.py`): Flipkart and Nykaa pages, and Flipkart app share links, are read live (JSON-LD or Nykaa's page state), the product type comes from the title, claims are found by the rulebook's phrases in the title and description, and the result is ranked against snapshot products. Only those store hosts are ever fetched, checked again on every redirect
-  - [ ] Searches with too few snapshot matches
+  - [ ] Searches with too few snapshot matches. Store search pages are off limits: Flipkart's robots.txt disallows `/search?` and Nykaa's `/search/`. Finding product links needs a search API (decide together with the model API); product pages themselves are allowed
 - [ ] Live certifications are shown as "claimed" unless the brand is in our verified list. We never call something verified that we didn't check
 - [x] Cache live results (in memory first): link checks are kept for 30 minutes
 - [ ] Cross-store matching for live results (fuzzy match, LLM as tie-breaker)
@@ -130,9 +130,10 @@ Each phase ends with a check that must pass before moving on.
 **Check:** tests on recorded pages. A live query answers in under ~10 s.
 
 ### Phase 6: Ready for judges
-- [ ] Deploy (Ripunjay), with a public URL for the web app and API
+- [ ] Deploy (Ripunjay) on **12 December**, with a public URL for the web app and API. Until then everything is tested locally, with a last full test once the web app is done
 - [ ] WhatsApp bot on real phones: Meta app, long-lived token, webhook pointed at the deployed API (moved here from Phase 4)
 - [ ] Rate limits on the endpoints that make live/LLM calls
+  - [x] Live link reads: 10 a minute per client (IP address, or WhatsApp number), 60 a minute in total. Behind a proxy, run uvicorn with `--proxy-headers` so clients are told apart
 - [ ] Clear empty, error and "live lookup" states in API responses
 - [ ] README: run, test and architecture. Write a demo script for the video
 
@@ -142,10 +143,11 @@ Each phase ends with a check that must pass before moving on.
 
 | Item | Needed by | Owner |
 |---|---|---|
-| Model API provider + key | Phase 5 | Ripunjay |
-| Deployment target | Phase 6 | Ripunjay |
-| Search API for live fallback (finding product pages across stores) | Phase 5 | TBD. Needs a key |
-| Meta developer app + WhatsApp test number | Phase 4 | TBD |
+| Model API: **Google AI Studio (Gemini)**. Key goes in `backend/.env` as `GEMINI_API_KEY`; pick the model from the free-tier daily limits | Phase 5 | Ripunjay |
+| Deployment: **web app on Vercel** (Akhil), **API on Google Cloud Run** (one small always-ready service; the WhatsApp bot, cache and rate limits live in memory, which serverless functions would reset). `backend/Dockerfile` is ready | Phase 6 | Ripunjay |
+| Search for live fallback: **Gemini's Google Search grounding** (same key; it returns source links, then we read the store pages). Check whether the free tier includes it; Brave Search API is the fallback. Check Google's display rules for grounded results | Phase 5 | Ripunjay |
+| Amazon: search finds its listings, but only with stale cached prices, and its product pages answer our server with a robot check (HTTP 503). Show "Also on Amazon" as a link only: no price, no ranking | Phase 5 | Decided |
+| Meta developer app + WhatsApp test number | Phase 6 | Ripunjay |
 | Review the certification points and India labels (Ecomark, CIPET, BEE) | Phase 3 | Akhil / Ripunjay |
 
 ## 7. Risks

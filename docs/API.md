@@ -58,7 +58,7 @@ Returns 404 if the id is unknown.
 {"found": true, "source": "snapshot", "message": null, "product": ProductResult, "alternatives": [ProductResult], "weights": {...}, "dataset": {...}}
 // link we can't check: found=false, source=null, product=null, alternatives=[], message explains
 ```
-When a link isn't in our snapshot, the backend reads the store page live: Flipkart and Nykaa for now, including Flipkart app share links (`dl.flipkart.com/s/…`). Then `source` is `"live"`, and `message` says the page was read just now and certifications weren't checked. Please show that message with the result. A live check takes a few seconds.
+When a link isn't in our snapshot, the backend reads the store page live: Flipkart and Nykaa for now, including Flipkart app share links (`dl.flipkart.com/s/…`). Then `source` is `"live"`, and `message` says the page was read just now and certifications weren't checked. Please show that message with the result. A live check takes a few seconds. Live checks are limited to 10 a minute per visitor; past that, `found` is false and `message` asks them to try again in a minute.
 
 ### `GET /api/categories`
 `[{"id": "makeup", "label": "Makeup", "product_types": ["eyeliner", "kajal", …]}, …]`

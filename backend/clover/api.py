@@ -1,6 +1,6 @@
 """HTTP routes. See docs/API.md for the contract the frontend builds against."""
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import ValidationError
 
@@ -96,8 +96,9 @@ def create_app(
         return ProductDetail(product=result, alternatives=alternatives, weights=weights, dataset=catalog.dataset)
 
     @app.post("/api/check-link", response_model=LinkCheckResponse)
-    def check_link(body: LinkCheckRequest) -> LinkCheckResponse:
-        return links.check(body.url, body.weights or Weights())
+    def check_link(body: LinkCheckRequest, request: Request) -> LinkCheckResponse:
+        client = request.client.host if request.client else "unknown"
+        return links.check(body.url, body.weights or Weights(), client=client)
 
     if whatsapp:
         app.include_router(whatsapp_router(catalog, whatsapp, links=links))

@@ -72,13 +72,13 @@ class WhatsAppConfig:
 # --- Reply text -------------------------------------------------------------
 
 
-def reply_for(text: str, links: LinkChecker, web_url: str | None = None) -> str:
+def reply_for(text: str, links: LinkChecker, web_url: str | None = None, sender: str = "unknown") -> str:
     """The bot's answer to one text message: help, a link check, or the top 3 picks for a search."""
     if text.strip().lower().strip("!?. ") in _HELP_WORDS:
         return HELP_TEXT
     link = _URL.search(text)
     if link:
-        return _link_reply(link.group(), links, web_url)
+        return _link_reply(link.group(), links, web_url, sender)
     return _search_reply(text.strip(), links.catalog, web_url)
 
 
@@ -97,8 +97,8 @@ def _search_reply(q: str, catalog: Catalog, web_url: str | None) -> str:
     return "\n".join(lines)
 
 
-def _link_reply(url: str, links: LinkChecker, web_url: str | None) -> str:
-    checked = links.check(url, Weights())
+def _link_reply(url: str, links: LinkChecker, web_url: str | None, sender: str) -> str:
+    checked = links.check(url, Weights(), client=f"whatsapp:{sender}")
     if checked.product is None:
         return f"{checked.message}\n\n{TRY_SEARCH}"
     result, alternatives = checked.product, checked.alternatives
@@ -185,7 +185,7 @@ def whatsapp_router(
     seen: deque[str] = deque(maxlen=1000)  # Meta may deliver the same message more than once
 
     def answer(to: str, text: str | None) -> None:
-        send(to, NOT_TEXT if text is None else reply_for(text, links, config.web_url))
+        send(to, NOT_TEXT if text is None else reply_for(text, links, config.web_url, sender=to))
 
     @router.get("/webhooks/whatsapp", response_class=PlainTextResponse, include_in_schema=False)
     def verify(

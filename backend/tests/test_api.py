@@ -44,7 +44,7 @@ def test_product_detail_includes_alternatives(client):
     ("url", "product_id"),
     [
         ("https://www.amazon.in/gp/product/B0TESTAAAA/ref=sr_1_1?keywords=liner", "certified"),
-        ("https://flipkart.com/anything/p/itmabc123?pid=Y&lid=Z", "chemical-free"),
+        ("https://flipkart.com/anything/p/itmabc123?pid=X&lid=Z", "chemical-free"),
     ],
 )
 def test_check_link_matches_messy_store_urls(client, url, product_id):

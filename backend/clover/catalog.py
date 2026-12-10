@@ -3,7 +3,7 @@
 import re
 from datetime import date
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from pydantic import ValidationError
 
@@ -30,11 +30,21 @@ def canonical_url(url: str) -> str:
     return f"{host}{path}"
 
 
+def flipkart_variant(url: str) -> str | None:
+    """Flipkart's ?pid= picks one variant (a size, or another seller's product) under one item code."""
+    parts = urlsplit(url.strip())
+    if "flipkart." not in parts.netloc.lower():
+        return None
+    pid = parse_qs(parts.query).get("pid", [None])[0]
+    return pid.upper() if pid else None
+
+
 class Catalog:
     def __init__(self, products: list[Product], rulebook: Rulebook, kind: DatasetKind, captured_at: date):
         self.rulebook = rulebook
         self.products: dict[str, Product] = {}
         self._by_url: dict[str, str] = {}
+        self._variant: dict[str, str | None] = {}
         for product in products:
             self._check(product)
             self.products[product.id] = product
@@ -43,6 +53,7 @@ class Catalog:
                 if key in self._by_url:
                     raise ValueError(f"Listing URL {listing.url!r} appears in {self._by_url[key]!r} and {product.id!r}")
                 self._by_url[key] = product.id
+                self._variant[key] = flipkart_variant(listing.url)
         self.eco = {pid: audit(p, rulebook) for pid, p in self.products.items()}
         self.dataset = DatasetInfo(kind=kind, captured_at=captured_at, product_count=len(self.products))
 
@@ -83,8 +94,14 @@ class Catalog:
         )
 
     def find_by_url(self, url: str) -> Product | None:
-        pid = self._by_url.get(canonical_url(url))
-        return self.products[pid] if pid else None
+        key = canonical_url(url)
+        product_id = self._by_url.get(key)
+        if product_id is None:
+            return None
+        wanted, ours = flipkart_variant(url), self._variant[key]
+        if wanted and ours and wanted != ours:
+            return None  # same Flipkart item code, but a different variant: not our product
+        return self.products[product_id]
 
     def peers(self, product: Product) -> list[Product]:
         """Products of the same type, including the product itself."""

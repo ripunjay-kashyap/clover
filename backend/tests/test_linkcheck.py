@@ -4,7 +4,7 @@ import httpx2
 import pytest
 from factories import eyeliners, offline
 
-from clover.linkcheck import LIVE_NOTE, NOT_SUPPORTED, UNREACHABLE, LinkChecker, live_store
+from clover.linkcheck import LIVE_NOTE, NOT_SUPPORTED, RATE_LIMITED, UNREACHABLE, LinkChecker, RateLimit, live_store
 from clover.live.storepage import FetchError, Page, fetch_page
 from clover.models import Weights
 
@@ -53,6 +53,13 @@ def catalog(catalog_of):
 ])
 def test_only_known_store_hosts_are_fetched(url, store):
     assert live_store(url) == store
+
+
+def test_flipkart_links_match_only_the_same_variant(catalog):
+    base = "https://www.flipkart.com/purenova-liner/p/itmabc123"
+    assert catalog.find_by_url(f"{base}?pid=x&affid=share").id == "chemical-free"
+    assert catalog.find_by_url(base).id == "chemical-free"  # no variant given: the item code is enough
+    assert catalog.find_by_url(f"{base}?pid=OTHER") is None  # another size or seller under the same item
 
 
 def test_unsupported_link_is_not_fetched(catalog):
@@ -104,3 +111,25 @@ def test_page_we_cannot_use(catalog):
     result = LinkChecker(catalog, fetch=store).check(LIVE_URL, Weights())
     assert not result.found and "don't compare that kind of product" in result.message
     assert LinkChecker(catalog, fetch=offline).check(LIVE_URL, Weights()).message == UNREACHABLE
+
+
+def test_rate_limit_per_client_and_overall():
+    now = [0.0]
+    limit = RateLimit(per_client=2, total=3, window=60, clock=lambda: now[0])
+    assert [limit.allow("a"), limit.allow("a"), limit.allow("a")] == [True, True, False]
+    assert [limit.allow("b"), limit.allow("c")] == [True, False]  # everyone together: 3 a minute
+    now[0] = 61
+    assert limit.allow("a") and limit.allow("c")
+
+
+def test_live_reads_are_rate_limited_but_snapshot_hits_are_not(catalog):
+    other = LIVE_URL.replace("itmlive0001", "itmlive0002")
+    store = FakeStore({u: Page(url=u, html=flipkart_page("BrightLash Eyeliner")) for u in (LIVE_URL, other)})
+    links = LinkChecker(catalog, fetch=store, limit=RateLimit(per_client=1, total=10))
+    assert links.check(LIVE_URL, Weights(), client="1.2.3.4").found
+    assert links.check(other, Weights(), client="1.2.3.4").message == RATE_LIMITED
+    assert links.check(other, Weights(), client="5.6.7.8").found  # another client has its own allowance
+    assert links.check(LIVE_URL, Weights(), client="1.2.3.4").found  # cached: no new page read
+    snapshot_link = "https://www.nykaa.com/herbsy-eyeliner/p/123"
+    assert links.check(snapshot_link, Weights(), client="1.2.3.4").source == "snapshot"
+    assert store.fetched == [LIVE_URL, other]
