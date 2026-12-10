@@ -25,14 +25,14 @@ The API isn't online yet (it goes up on 12 December), so everyone runs their own
 3. Start the backend, and keep that terminal open while you work:
    ```bash
    cd backend
-   uv run uvicorn clover.main:app --reload    # http://localhost:8000, docs at /docs
+   uv run uvicorn clover.main:app --reload
    ```
-   It's ready when it prints `Uvicorn running on http://127.0.0.1:8000`. To check, open http://localhost:8000/api/health.
+   It's ready when it prints `Uvicorn running on http://127.0.0.1:8000`. To check, open http://localhost:8000/api/health. The API docs are at http://localhost:8000/docs. These commands work in PowerShell, Command Prompt and macOS/Linux terminals.
 4. Open `frontend/index.html` in a browser (double-clicking the file works) and search for `kajal`.
 
 **"Error: Failed to fetch"** means the page couldn't reach the backend: it isn't running on this computer, it stopped, or it's on another port. Start it (step 3) and reload the page. You don't need a `.env` file for search and link checks.
 
-Run the tests with `cd backend && uv run pytest`.
+To run the tests, run `uv run pytest` from the `backend` folder.
 
 ## WhatsApp bot
 
