@@ -12,17 +12,27 @@ Team Terminal-R: Ripunjay Kashyap (AI & backend), Akhil Biju (frontend & product
 | `frontend/` | Web app (Akhil). For now: `index.html`, a bare API test page |
 | `docs/` | [`PLAN.md`](docs/PLAN.md) (implementation plan), [`API.md`](docs/API.md) (frontend contract) |
 
-## Run the backend
+## Run it on your computer
 
-Needs [uv](https://docs.astral.sh/uv/) (it installs Python 3.13 and every dependency).
+The API isn't online yet (it goes up on 12 December), so everyone runs their own copy. The pages call `http://localhost:8000`, and `localhost` means **your own computer**, so the backend has to be running on the same computer as your browser.
 
-```bash
-cd backend
-uv run uvicorn clover.main:app --reload    # http://localhost:8000, docs at /docs
-uv run pytest                              # tests
-```
+1. Get the latest code: `git pull` (in a fork, press **Sync fork** on GitHub first).
+2. Install [uv](https://docs.astral.sh/uv/) once. It installs Python 3.13 and every dependency for you.
+   - macOS / Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+   - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
 
-Then open `frontend/index.html` in a browser to try it.
+   Then open a new terminal.
+3. Start the backend, and keep that terminal open while you work:
+   ```bash
+   cd backend
+   uv run uvicorn clover.main:app --reload    # http://localhost:8000, docs at /docs
+   ```
+   It's ready when it prints `Uvicorn running on http://127.0.0.1:8000`. To check, open http://localhost:8000/api/health.
+4. Open `frontend/index.html` in a browser (double-clicking the file works) and search for `kajal`.
+
+**"Error: Failed to fetch"** means the page couldn't reach the backend: it isn't running on this computer, it stopped, or it's on another port. Start it (step 3) and reload the page. You don't need a `.env` file for search and link checks.
+
+Run the tests with `cd backend && uv run pytest`.
 
 ## WhatsApp bot
 
